@@ -1,0 +1,32 @@
+{
+  "name": "writing-tutor",
+  "version": "1.0.0",
+  "description": "A 4th grade writing tutor with five helper agents, powered by Claude",
+  "main": "dist/server.js",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jcandace285-a11y/Tutor.git"
+  },
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/jcandace285-a11y/Tutor/issues"
+  },
+  "homepage": "https://github.com/jcandace285-a11y/Tutor#readme",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.19.0",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "type": "module"
+}

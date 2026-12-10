@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Writing Workshop</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <h1>📝 Writing Workshop</h1>
+    <label class="type-picker">
+      I'm writing a
+      <select id="writing-type">
+        <option value="narrative">story (narrative)</option>
+        <option value="opinion">opinion piece</option>
+        <option value="informative">informative piece</option>
+      </select>
+    </label>
+  </header>
+
+  <nav id="steps" class="steps" aria-label="Writing steps"></nav>
+
+  <main class="layout">
+    <section class="writing" aria-label="My writing">
+      <label for="notes">My ideas &amp; plan</label>
+      <textarea id="notes" rows="6" placeholder="Jot down ideas, details, and the order you want to tell them..."></textarea>
+
+      <label for="draft">My draft</label>
+      <textarea id="draft" rows="14" placeholder="Write your piece here..."></textarea>
+      <p class="word-count" id="word-count">0 words</p>
+    </section>
+
+    <section class="chat" aria-label="Helper chat">
+      <div class="agent-card" id="agent-card"></div>
+      <div class="messages" id="messages" aria-live="polite"></div>
+      <form id="chat-form" class="chat-form">
+        <input id="chat-input" type="text" autocomplete="off" maxlength="2000"
+               placeholder="Ask your helper something..." aria-label="Message">
+        <button type="submit" id="send-btn">Send</button>
+      </form>
+      <div class="step-nav">
+        <button type="button" id="prev-btn">← Back</button>
+        <button type="button" id="next-btn">Next step →</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
