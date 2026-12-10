@@ -1,0 +1,10 @@
+# Netlify serves the static front end from public/ and runs the chat API as
+# functions from netlify/functions/. Set ANTHROPIC_API_KEY in the site's
+# environment variables (Site configuration > Environment variables).
+[build]
+  publish = "public"
+  command = "npm run typecheck"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"

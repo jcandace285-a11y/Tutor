@@ -34,12 +34,27 @@ npm run dev
 
 Then open http://localhost:3000.
 
+## Put it online with Netlify
+
+The repo is ready for Netlify: `netlify.toml` serves `public/` and runs the chat API as
+Netlify Functions from `netlify/functions/`.
+
+1. Sign in at https://app.netlify.com and choose **Add new site > Import an existing project > GitHub**.
+2. Pick the `Tutor` repo and the `main` branch. Leave the build settings as they are (they come from `netlify.toml`).
+3. Before deploying, open **Environment variables** and add `ANTHROPIC_API_KEY` with your Claude API key.
+4. Click **Deploy**. Every push to `main` redeploys the site automatically.
+
+Anyone with the site's link can use the tutor, and every chat is billed to your API key, so set a
+monthly spend limit in the Claude Console.
+
 ## How it's built
 
 - `src/agents.ts`: the five agent personas, the shared safety and teaching rules, and the
   4th grade expectations for each kind of writing.
-- `src/server.ts`: an Express server. `POST /api/chat` streams the agent's reply from Claude
+- `src/chat.ts`: the chat logic. `POST /api/chat` streams the agent's reply from Claude
   (`claude-opus-5-5`, low effort for quick replies) as newline-delimited JSON.
+- `src/server.ts`: the local Express server (`npm run dev`).
+- `netlify/functions/`: the same API as Netlify Functions, used when the site is on Netlify.
 - `public/`: plain HTML/CSS/JS front end. The student's notes, draft, current step and each
   agent's chat are saved in the browser's localStorage, so nothing is stored on the server.
 
